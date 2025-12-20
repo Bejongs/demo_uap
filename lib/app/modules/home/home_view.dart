@@ -1,15 +1,19 @@
 import 'package:flutter/material.dart';
 import 'package:get/get.dart';
+import '../../routes/app_routes.dart';
 import 'home_controller.dart';
 import 'widgets/menu_card.dart';
 import 'widgets/category_tab.dart';
 import 'widgets/promo_banner.dart';
+import '../cart/cart_controller.dart';
 
 class HomeView extends GetView<HomeController> {
   const HomeView({super.key});
 
   @override
   Widget build(BuildContext context) {
+    final cart = Get.find<CartController>();
+
     return Scaffold(
       backgroundColor: const Color(0xFFB71C1C),
       bottomNavigationBar: BottomNavigationBar(
@@ -47,17 +51,27 @@ class HomeView extends GetView<HomeController> {
                   ),
                   const SizedBox(width: 12),
                   GestureDetector(
-                    onTap: () {
-                      // NEXT STEP: ke halaman cart
-                      // Get.toNamed(Routes.CART);
-                    },
-                    child: Container(
-                      padding: const EdgeInsets.all(12),
-                      decoration: BoxDecoration(
-                        color: Colors.white,
-                        borderRadius: BorderRadius.circular(12),
-                      ),
-                      child: const Icon(Icons.shopping_cart),
+                    onTap: () => Get.toNamed(Routes.CART),
+                    child: Stack(
+                      children: [
+                        const Icon(Icons.shopping_cart),
+                        Obx(() => cart.totalItem == 0
+                            ? const SizedBox()
+                            : Positioned(
+                                right: 0,
+                                child: CircleAvatar(
+                                  radius: 8,
+                                  backgroundColor: Colors.red,
+                                  child: Text(
+                                    cart.totalItem.toString(),
+                                    style: const TextStyle(
+                                      fontSize: 10,
+                                      color: Colors.white,
+                                    ),
+                                  ),
+                                ),
+                              )),
+                      ],
                     ),
                   ),
                 ],
@@ -103,11 +117,13 @@ class HomeView extends GetView<HomeController> {
                           itemBuilder: (context, i) {
                             final m = controller.filteredMenus[i];
                             return HomeMenuCard(
+                              id: m.id,
                               name: m.name,
                               imageUrl: m.imageUrl,
                               price: m.price,
                               onTap: () {
-                                // NEXT: ke detail dimsum
+                                print('MENU DIKLIK');
+                                Get.toNamed(Routes.MENU_DETAIL, arguments: m);
                               },
                             );
                           },
