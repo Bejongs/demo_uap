@@ -1,0 +1,43 @@
+import 'package:flutter/material.dart';
+import 'package:get/get.dart';
+
+import '../home/home_view.dart';
+import '../history/history_view.dart';
+import '../profile/profile_view.dart';
+import 'main_controller.dart';
+
+class MainView extends GetView<MainController> {
+  const MainView({super.key});
+
+  @override
+  Widget build(BuildContext context) {
+    return Obx(() => Scaffold(
+          body: IndexedStack(
+            index: controller.currentIndex.value,
+            children: const [
+              HomeView(),
+              HistoryView(),
+              ProfileView(),
+            ],
+          ),
+          bottomNavigationBar: BottomNavigationBar(
+            currentIndex: controller.currentIndex.value,
+            onTap: controller.changeTab,
+            items: const [
+              BottomNavigationBarItem(
+                icon: Icon(Icons.home),
+                label: 'Home',
+              ),
+              BottomNavigationBarItem(
+                icon: Icon(Icons.history),
+                label: 'History',
+              ),
+              BottomNavigationBarItem(
+                icon: Icon(Icons.person),
+                label: 'Profile',
+              ),
+            ],
+          ),
+        ));
+  }
+}

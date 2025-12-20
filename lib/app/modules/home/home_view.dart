@@ -6,6 +6,7 @@ import 'widgets/menu_card.dart';
 import 'widgets/category_tab.dart';
 import 'widgets/promo_banner.dart';
 import '../cart/cart_controller.dart';
+import '../main/main_controller.dart';
 
 class HomeView extends GetView<HomeController> {
   const HomeView({super.key});
@@ -13,18 +14,9 @@ class HomeView extends GetView<HomeController> {
   @override
   Widget build(BuildContext context) {
     final cart = Get.find<CartController>();
+    final mainC = Get.find<MainController>();
 
-    return Scaffold(
-      backgroundColor: const Color(0xFFB71C1C),
-      bottomNavigationBar: BottomNavigationBar(
-        currentIndex: 0,
-        items: [
-          BottomNavigationBarItem(icon: Icon(Icons.home), label: ''),
-          BottomNavigationBarItem(icon: Icon(Icons.shopping_cart), label: ''),
-          BottomNavigationBarItem(icon: Icon(Icons.person), label: ''),
-        ],
-      ),
-      body: SafeArea(
+    return SafeArea(
         child: Column(
           children: [
             // SEARCH
@@ -136,7 +128,7 @@ class HomeView extends GetView<HomeController> {
             ),
           ],
         ),
-      ),
-    );
+      );
+    
   }
 }

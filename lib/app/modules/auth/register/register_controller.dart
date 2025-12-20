@@ -35,7 +35,7 @@ class RegisterController extends GetxController {
       );
 
       Get.snackbar('Sukses', 'Register berhasil');
-      Get.offAllNamed(Routes.HOME);
+      Get.offAllNamed(Routes.MAIN);
     } catch (e) {
       Get.snackbar('Error', e.toString());
     } finally {

@@ -1,3 +1,4 @@
+import 'package:demo_uap/app/core/services/notification_service.dart';
 import 'package:get/get.dart';
 import '../../data/models/dimsum_model.dart';
 import '../../data/repositories/menu_repository.dart';
@@ -22,6 +23,7 @@ class HomeController extends GetxController {
   void onInit() {
     super.onInit();
     loadMenus();
+    NotificationService.instance.fetchTokenSafely();
   }
 
   Future<void> loadMenus() async {

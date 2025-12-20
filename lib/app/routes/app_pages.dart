@@ -1,4 +1,6 @@
 import 'package:demo_uap/app/modules/home/home_binding.dart';
+import 'package:demo_uap/app/modules/profile/profile_binding.dart';
+import 'package:demo_uap/app/modules/profile/profile_view.dart';
 import 'package:get/get.dart';
 import '../modules/auth/login/login_view.dart';
 import '../modules/auth/login/login_binding.dart';
@@ -11,6 +13,11 @@ import '../modules/cart/cart_binding.dart';
 import '../modules/cart/cart_view.dart';
 import '../modules/checkout/checkout_binding.dart';
 import '../modules/checkout/checkout_view.dart';
+import '../modules/history/history_binding.dart';
+import '../modules/history/history_view.dart';
+import '../modules/main/main_binding.dart';
+import '../modules/main/main_view.dart';
+import'../core/middleware/auth_middleware.dart';
 import 'app_routes.dart';
 
 class AppPages {
@@ -25,6 +32,13 @@ class AppPages {
       name: Routes.REGISTER,
       page: () => const RegisterView(),
       binding: RegisterBinding(),
+    ),
+
+    GetPage(
+      name: Routes.MAIN,
+      page: () => const MainView(),
+      binding: MainBinding(),
+      middlewares: [AuthMiddleware()],
     ),
 
     GetPage(
@@ -49,6 +63,18 @@ class AppPages {
       name: Routes.CHECKOUT,
       page: () => const CheckoutView(),
       binding: CheckoutBinding(),
+    ),
+
+    GetPage(
+      name: Routes.HISTORY,
+      page: () => const HistoryView(),
+      binding: HistoryBinding(),
+    ),
+
+    GetPage(
+      name: Routes.PROFILE,
+      page: () => const ProfileView(), // Ganti dengan ProfileView() nanti
+      binding: ProfileBinding(), // Ganti dengan ProfileBinding() nanti
     ),
   ];
 }

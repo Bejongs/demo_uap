@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:get/get.dart';
 import 'package:get_storage/get_storage.dart';
+import 'package:supabase_flutter/supabase_flutter.dart';
 
 import '../../../data/repositories/auth_repository.dart';
 import '../../../routes/app_routes.dart';
@@ -25,7 +26,28 @@ class LoginController extends GetxController {
   void onInit() {
     super.onInit();
 
-    // LOAD EMAIL JIKA PERNAH DISIMPAN
+    _checkSession();      // ✅ AUTO LOGIN
+    _loadRememberEmail(); // ✅ INGAT EMAIL
+  }
+
+  /// ===============================
+  /// AUTO LOGIN (NO 3)
+  /// ===============================
+  void _checkSession() {
+    final session = Supabase.instance.client.auth.currentSession;
+
+    if (session != null) {
+      WidgetsBinding.instance.addPostFrameCallback((_) {
+        Get.offAllNamed(Routes.MAIN);
+      });
+    }
+  }
+
+
+  /// ===============================
+  /// LOAD EMAIL JIKA REMEMBER ME
+  /// ===============================
+  void _loadRememberEmail() {
     final savedEmail = box.read(rememberKey);
     if (savedEmail != null) {
       emailC.text = savedEmail;
@@ -45,6 +67,9 @@ class LoginController extends GetxController {
     Get.toNamed(Routes.REGISTER);
   }
 
+  /// ===============================
+  /// LOGIN
+  /// ===============================
   Future<void> login() async {
     if (emailC.text.isEmpty || passwordC.text.isEmpty) {
       Get.snackbar('Error', 'Email dan password wajib diisi');
@@ -66,7 +91,7 @@ class LoginController extends GetxController {
         box.remove(rememberKey);
       }
 
-      Get.offAllNamed(Routes.HOME);
+      Get.offAllNamed(Routes.MAIN);
     } catch (e) {
       Get.snackbar('Login gagal', e.toString());
     } finally {
@@ -76,8 +101,6 @@ class LoginController extends GetxController {
 
   @override
   void onClose() {
-    emailC.dispose();
-    passwordC.dispose();
     super.onClose();
   }
 }

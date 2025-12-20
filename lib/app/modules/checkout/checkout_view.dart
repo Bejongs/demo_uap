@@ -1,7 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:get/get.dart';
 import 'package:flutter_map/flutter_map.dart';
-import 'package:latlong2/latlong.dart';
 
 import 'checkout_controller.dart';
 
@@ -11,11 +10,12 @@ class CheckoutView extends GetView<CheckoutController> {
   @override
   Widget build(BuildContext context) {
     return Scaffold(
+      resizeToAvoidBottomInset: true,
       appBar: AppBar(
         title: const Text('Checkout'),
         backgroundColor: Colors.red,
       ),
-      body: Padding(
+      body: SingleChildScrollView(
         padding: const EdgeInsets.all(16),
         child: Column(
           crossAxisAlignment: CrossAxisAlignment.start,
@@ -90,8 +90,37 @@ class CheckoutView extends GetView<CheckoutController> {
               );
             }),
 
-            const Spacer(),
+            const SizedBox(height: 16),
 
+            /// ===== ONGKIR =====
+            Obx(() => Column(
+                  crossAxisAlignment: CrossAxisAlignment.start,
+                  children: [
+                    Text(
+                      'Jarak ke toko: ${controller.distanceKm.value.toStringAsFixed(2)} KM',
+                      style: const TextStyle(color: Colors.grey),
+                    ),
+                    Text(
+                      'Ongkir: Rp ${controller.shippingCost.value}',
+                      style: const TextStyle(
+                        fontWeight: FontWeight.bold,
+                        color: Colors.red,
+                      ),
+                    ),
+                    const SizedBox(height: 4),
+                    Text(
+                      'Total Bayar: Rp ${controller.grandTotal}',
+                      style: const TextStyle(
+                        fontSize: 16,
+                        fontWeight: FontWeight.bold,
+                      ),
+                    ),
+                  ],
+                )),
+
+            const SizedBox(height: 24),
+
+            /// ===== BUTTON =====
             Obx(() => SizedBox(
                   width: double.infinity,
                   child: ElevatedButton(
@@ -104,12 +133,21 @@ class CheckoutView extends GetView<CheckoutController> {
                         ? null
                         : controller.checkout,
                     child: controller.isSubmitting.value
-                        ? const CircularProgressIndicator(
-                            color: Colors.white,
+                        ? const SizedBox(
+                            width: 22,
+                            height: 22,
+                            child: CircularProgressIndicator(
+                              color: Colors.white,
+                              strokeWidth: 2,
+                            ),
                           )
-                        : const Text('Buat Pesanan'),
+                        : const Text(
+                            'Buat Pesanan',
+                            style: TextStyle(fontSize: 16),
+                          ),
                   ),
-                )),
+                )
+              ),
           ],
         ),
       ),
